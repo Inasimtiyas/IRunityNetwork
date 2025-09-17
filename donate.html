@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate | Community Care Alliance</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #d4af37; /* Gold */
+      --secondary-color: #48dbfb;
+      --dark-color: #2c3e50;
+      --light-color: #f8f9fa;
+      --text-color: #333;
+      --transition: all 0.3s ease;
+      --gold-light: #f9f2e7;
+      --gold-dark: #b8941f;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text-color);
+      background-color: var(--gold-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: var(--dark-color);
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    a:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Slideshow Background */
+    .slideshow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      padding: 10px 50px;
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-img {
+      width: 65px;
+      height: 65px;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: 10px; /* Changed from 50% to 10px for box shape */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 8px rgba(212, 175, 55, 0.3);
+      overflow: hidden;
+    }
+
+    .logo-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px; /* Match the container's border-radius */
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark-color);
+    }
+    .logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+    .logo-text span {
+    color: var(--primary-color);
+}
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links li a {
+      font-weight: 500;
+      color: var(--dark-color);
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover::after,
+    .nav-links li a.active::after {
+      width: 100%;
+    }
+
+    .nav-links li a.active {
+      color: var(--primary-color);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: var(--dark-color);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+
+    /* Page Content */
+    .page-content {
+      margin-top: 80px;
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(5px);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 40px 0 60px;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .page-header h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #666;
+    }
+
+    /* Donation Options */
+    .donation-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 80px;
+      justify-content: center;
+    }
+
+    .donation-card {
+      flex: 1;
+      min-width: 300px;
+      max-width: 350px;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .donation-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .donation-icon {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary-color);
+      color: white;
+      font-size: 3rem;
+    }
+
+    .donation-content {
+      padding: 30px 25px;
+    }
+
+    .donation-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+
+    .donation-content p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .btn-donate {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-donate:hover {
+      background-color: var(--gold-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Donation Form */
+    .donation-form-section {
+      background-color: #f8f9fa;
+      padding: 60px 40px;
+      border-radius: 15px;
+      margin-bottom: 80px;
+    }
+
+    .donation-form-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .donation-form {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .amount-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+      justify-content: center;
+    }
+
+    .amount-btn {
+      padding: 10px 20px;
+      border: 2px solid #ddd;
+      background-color: white;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .amount-btn:hover,
+    .amount-btn.active {
+      border-color: var(--primary-color);
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .custom-amount {
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto 25px;
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark-color);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-submit {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: block;
+      margin: 30px auto 0;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--gold-dark);
+      transform: translateY(-3px);
+    }
+
+    /* In-Kind Donations */
+    .inkind-section {
+      margin-bottom: 80px;
+    }
+
+    .inkind-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .inkind-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .inkind-item {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .inkind-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .inkind-item i {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    .inkind-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    /* Impact Section */
+    .impact-section {
+      background: linear-gradient(135deg, var(--primary-color), var(--gold-dark));
+      padding: 80px 0;
+      border-radius: 15px;
+      color: white;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .impact-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: white;
+    }
+
+    .impact-content {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 70px 0 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .footer-column h3 {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      color: white;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--primary-color);
+    }
+
+    .footer-column p {
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #ccc;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-color);
+      padding-left: 5px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 15px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: var(--transition);
+        z-index: 999;
+      }
+      
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .donation-form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Slideshow Background -->
+  <div class="slideshow-container">
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1532629345292-75a2481282b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-overlay"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-img">
+        <img src="./Images/logo.png" alt="logo">
+      </div>
+    <div class="logo-text">IR Unity <span>Network</span></div>  <!-- Removed the span with "Care" -->
+    </div>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About Us</a></li>
+      <li><a href="./service.html">Services</a></li>
+      <li><a href="./volunteer.html">Volunteer</a></li>
+      <li><a href="./donate.html" class="active">Donate</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <div class="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <div class="container">
+      <div class="page-header" data-aos="fade-up">
+        <h1>Make a Difference</h1>
+        <p>Your contributions bring food, warmth, and hope to families in need. Donate securely online or via bank transfer.</p>
+      </div>
+
+      <div class="donation-options" data-aos="fade-up">
+        <div class="donation-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="donation-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <div class="donation-content">
+            <h3>One-Time Donation</h3>
+            <p>Make a single donation to support our programs. Every contribution, no matter the size, makes a difference.</p>
+            <a href="#donate-form" class="btn-donate">Donate Now</a>
+          </div>
+        </div>
+        
+        <div class="donation-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="donation-icon">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <div class="donation-content">
+            <h3>Monthly Giving</h3>
+            <p>Become a monthly supporter and provide consistent help to those in need throughout the year.</p>
+            <a href="#donate-form" class="btn-donate">Become a Supporter</a>
+          </div>
+        </div>
+        
+        <div class="donation-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="donation-icon">
+            <i class="fas fa-gift"></i>
+          </div>
+          <div class="donation-content">
+            <h3>In-Kind Donation</h3>
+            <p>Donate goods and supplies that directly help families in our community.</p>
+            <a href="#inkind" class="btn-donate">View Needs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="donation-form-section" id="donate-form" data-aos="fade-up">
+        <h2>Make a Donation</h2>
+        <form class="donation-form" id="donationForm">
+          <div class="amount-options">
+            <button type="button" class="amount-btn" data-amount="25">$25</button>
+            <button type="button" class="amount-btn" data-amount="50">$50</button>
+            <button type="button" class="amount-btn" data-amount="100">$100</button>
+            <button type="button" class="amount-btn" data-amount="250">$250</button>
+          </div>
+          
+          <div class="form-group">
+            <label for="customAmount">Or Enter Custom Amount ($)</label>
+            <input type="number" id="customAmount" class="form-control custom-amount" placeholder="Enter amount" min="1">
+          </div>
+          
+          <div class="form-group">
+            <label for="donationType">Donation Type</label>
+            <select id="donationType" class="form-control">
+              <option value="one-time">One-Time Donation</option>
+              <option value="monthly">Monthly Donation</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" required>
+          </div>
+          
+          <div style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1;">
+              <label for="expiryDate">Expiry Date</label>
+              <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="cvv">CVV</label>
+              <input type="text" id="cvv" class="form-control" placeholder="123" required>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-submit">Complete Donation</button>
+        </form>
+      </div>
+
+      <div class="inkind-section" id="inkind" data-aos="fade-up">
+        <h2>In-Kind Donations Needed</h2>
+        <div class="inkind-grid">
+          <div class="inkind-item" data-aos="fade-up" data-aos-delay="100">
+            <i class="fas fa-box-open"></i>
+            <h3>Dry Food</h3>
+            <p>Non-perishable food items like rice, pasta, canned goods, and cereal</p>
+          </div>
+          
+          <div class="inkind-item" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-tshirt"></i>
+            <h3>Warm Clothes</h3>
+            <p>Clean winter clothing including coats, sweaters, hats, and gloves</p>
+          </div>
+          
+          <div class="inkind-item" data-aos="fade-up" data-aos-delay="300">
+            <i class="fas fa-bed"></i>
+            <h3>Blankets</h3>
+            <p>New or gently used blankets and bedding for families in need</p>
+          </div>
+          
+          <div class="inkind-item" data-aos="fade-up" data-aos-delay="400">
+            <i class="fas fa-book"></i>
+            <h3>School Books</h3>
+            <p>Educational materials and books for children of all ages</p>
+          </div>
+          
+          <div class="inkind-item" data-aos="fade-up" data-aos-delay="500">
+            <i class="fas fa-soap"></i>
+            <h3>Hygiene Items</h3>
+            <p>Toiletries, soap, shampoo, toothpaste, and other personal care items</p>
+          </div>
+          
+          <div class="inkind-item" data-aos="fade-up" data-aos-delay="600">
+            <i class="fas fa-first-aid"></i>
+            <h3>Medical Supplies</h3>
+            <p>Basic first aid supplies and over-the-counter medications</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-section" data-aos="fade-up">
+        <h2>Your Impact</h2>
+        <div class="impact-content">
+          <p>Your generosity transforms lives. Every donation helps us provide food to hungry families, support elderly community members, educate children, and clothe those in need. Together, we're building a stronger, more compassionate community where everyone has the opportunity to thrive.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Community Care Alliance</h3>
+          <p>Extending a hand, lifting a community. Together we can make a difference.</p>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Community Way, Cityville, State 12345</p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+            <li><a href="./about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+            <li><a href="./service.html"><i class="fas fa-angle-right"></i> Services</a></li>
+            <li><a href="./volunteer.html"><i class="fas fa-angle-right"></i> Volunteer</a></li>
+            <li><a href="./donate.html"><i class="fas fa-angle-right"></i> Donate</a></li>
+            <li><a href="./contact.html"><i class="fas fa-angle-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> info@communitycare.org</p>
+          <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+          <p><i class="fas fa-clock"></i> Hours: Mon-Fri, 9am-5pm</p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 Community Care Alliance. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // Slideshow functionality
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function showSlide(n) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[n].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Change slide every 5 seconds
+    setInterval(nextSlide, 5000);
+
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Donation amount selection
+    const amountButtons = document.querySelectorAll('.amount-btn');
+    const customAmountInput = document.getElementById('customAmount');
+
+    amountButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        amountButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Add active class to clicked button
+        button.classList.add('active');
+        
+        // Set custom amount input value
+        customAmountInput.value = button.dataset.amount;
+      });
+    });
+
+    // Custom amount input clears button selection
+    customAmountInput.addEventListener('input', () => {
+      amountButtons.forEach(btn => btn.classList.remove('active'));
+    });
+
+    // Donation form submission
+    const donationForm = document.getElementById('donationForm');
+    
+    donationForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const fullName = document.getElementById('fullName').value;
+      const amount = customAmountInput.value || '0';
+      
+      // Here you would normally process the payment
+      // For this example, we'll just show a success message
+      
+      // Create success message
+      const successMessage = document.createElement('div');
+      successMessage.className = 'success-message';
+      successMessage.style.padding = '15px';
+      successMessage.style.backgroundColor = '#d4edda';
+      successMessage.style.color = '#155724';
+      successMessage.style.borderRadius = '8px';
+      successMessage.style.marginTop = '20px';
+      successMessage.style.textAlign = 'center';
+      successMessage.textContent = `Thank you, ${fullName}! Your donation of $${amount} has been processed successfully. You will receive a confirmation email shortly.`;
+      
+      // Add success message to the form
+      donationForm.appendChild(successMessage);
+      
+      // Reset form
+      donationForm.reset();
+      amountButtons.forEach(btn => btn.classList.remove('active'));
+      
+      // Remove success message after 5 seconds
+      setTimeout(() => {
+        successMessage.remove();
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
